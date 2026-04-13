@@ -1,0 +1,129 @@
+---
+title: "Custom Claude Code Skills for Your Knowledge Vault"
+description: "Create reusable Claude Code Skills — slash commands stored in your vault — to run your most-used workflows instantly without retyping prompts."
+---
+
+A Claude Code Skill is a saved prompt you can invoke with a single slash command. Instead of typing out the full meeting notes prompt every time, you type `/meeting` and Claude Code reads the full instruction from a file in your vault. Skills are stored as Markdown files in `.claude/commands/` — they live inside your vault, travel with it, and can be edited like any other note. For knowledge management workflows you run daily, Skills are the difference between a system you actually use and one you forget about after a week.
+
+## How Claude Code Skills work
+
+Skills are Markdown files stored at `.claude/commands/<skill-name>.md`. When you type `/<skill-name>` in a Claude Code session, Claude Code reads the corresponding file and executes the instructions inside it. The file can contain any prompt — the same text you'd type manually, with as much specificity as you want.
+
+Your vault with Skills looks like this:
+
+```text
+your-vault/
+├── CLAUDE.md
+├── meetings/
+├── research/
+├── projects/
+├── journal/
+└── .claude/
+    └── commands/
+        ├── meeting.md
+        ├── research.md
+        └── weekly-review.md
+```
+
+The `.claude/` folder is hidden by default. In Obsidian, you may need to enable hidden files to see it, but you can edit the files from your terminal or any text editor.
+
+## Creating your first Skills
+
+### `meeting.md`
+
+This Skill processes raw meeting notes into a structured, filed, linked note.
+
+```markdown
+Process the meeting notes I'm about to share.
+
+1. Create a new note in the `meetings/` folder. Name it using the format `YYYY-MM-DD-topic-abbreviation.md` based on today's date and the meeting topic.
+
+2. Structure the note with these sections:
+   - **Date:** (today's date)
+   - **Attendees:** (extracted from the notes)
+   - **Summary:** (2-3 sentence overview)
+   - **Decisions:** (bulleted list)
+   - **Action items:** (bulleted list with owner if mentioned)
+   - **Open questions:** (bulleted list)
+
+3. Update `meetings/index.md` to include a link to the new note.
+
+4. Scan the vault for any notes related to the meeting topic and add wikilinks at the bottom of the new note under a "Related" section.
+
+Now, please paste your raw meeting notes and I will process them.
+```
+
+### `weekly-review.md`
+
+This Skill generates a weekly review from everything added to the vault in the past seven days.
+
+```markdown
+Generate a weekly review for the past 7 days.
+
+1. Check the modification timestamps across all folders: `meetings/`, `research/`, `projects/`, `journal/`.
+
+2. Compile a structured summary with these sections:
+   - **Meetings this week:** (list of meetings with one-line summaries)
+   - **Research added:** (list of new or updated research notes)
+   - **Project updates:** (what changed in active project notes)
+   - **Journal highlights:** (key themes from journal entries if present)
+   - **Needs follow-up:** (open questions and unresolved action items across all notes)
+
+3. End with 3 suggested priorities for next week based on what you found.
+
+Save the review to `journal/weekly-review-YYYY-MM-DD.md` using today's date and update the journal index.
+```
+
+### `research.md`
+
+This Skill adds a newly read article or paper to the research folder.
+
+```markdown
+I'm going to share highlights from something I just read. Please:
+
+1. Determine the appropriate topic category from my `research/` folder structure.
+
+2. If a note for this topic already exists, add the new information to it rather than creating a duplicate. If not, create a new note.
+
+3. Structure the entry with:
+   - **Source:** (title and URL if I provide one)
+   - **Key points:** (bulleted list of the highlights I share)
+   - **My take:** (leave blank for me to fill in)
+   - **Related:** (wikilinks to related notes in the vault)
+
+4. Update `research/index.md`.
+
+Now share the article highlights and topic category.
+```
+
+## Invoking Skills
+
+In a Claude Code session, type the slash command matching the filename:
+
+```text
+/meeting
+/weekly-review
+/research
+```
+
+Claude Code reads the corresponding `.claude/commands/<name>.md` file and begins following those instructions. For Skills that expect you to paste content (like meeting notes), it will prompt you after invoking.
+
+## Tips for writing effective Skills
+
+**Be specific about file naming conventions.** Vague instructions like "create a meeting note" produce inconsistent results. Specify the exact format: `YYYY-MM-DD-topic.md`.
+
+**Always mention updating `index.md`.** Claude Code won't update indexes unless you tell it to. Every Skill that creates files should include a step for updating the relevant `index.md`.
+
+**Reference your vault structure explicitly.** If your research folder has subfolders (`research/ai/`, `research/business/`), name them in the Skill so Claude Code routes files correctly.
+
+**Include the output format.** Don't just say "summarize the meeting" — specify the sections you want, in the order you want them. This produces consistent notes you can rely on.
+
+**Keep Skills focused.** One Skill per workflow. A Skill that tries to handle meetings, research, and journal entries becomes ambiguous. Short, specific Skills are easier to invoke and easier to improve.
+
+<Tip>
+  Treat your Skill files like any other note in your vault. When a Skill produces inconsistent results, edit the `.md` file to tighten the instructions. The Skills improve as your vault conventions become clearer.
+</Tip>
+
+<Note>
+  Skills live inside your vault folder, so they're automatically backed up by Git if you're using version control. They also travel with your vault if you move it to a new machine — no reconfiguration needed.
+</Note>

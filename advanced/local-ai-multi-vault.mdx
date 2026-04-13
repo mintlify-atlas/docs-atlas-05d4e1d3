@@ -1,0 +1,90 @@
+---
+title: "Local AI Models and Multi-Vault Obsidian Strategies"
+description: "When to use local AI instead of Claude Code, how to run Ollama or LM Studio with your vault, and how to manage multiple Obsidian vaults."
+---
+
+Claude Code is the right choice for most knowledge management workflows — it's capable, fast, and the API integration with your vault is straightforward. But there are situations where you'd want something different: notes that shouldn't leave your machine, vaults that need to work without an internet connection, or personal contexts where you want zero data exposure to a cloud provider. Local AI models address these cases. Separately, as your use of Obsidian matures, you may find that one vault isn't enough — or that it's more than enough, and you're maintaining complexity you don't need.
+
+## Local AI models
+
+### Why you might want local AI
+
+- **Privacy:** Your notes never leave your machine. No API calls, no data sent to Anthropic or any cloud provider.
+- **No API costs:** Local models run free after the initial setup, regardless of how many notes you process.
+- **Offline operation:** Works without an internet connection — useful for travel or air-gapped environments.
+
+### Tools for running local models
+
+**Ollama** is a command-line tool that downloads and runs open-source language models locally. It's the simplest option for technical users.
+
+```bash
+# Install Ollama
+curl -fsSL https://ollama.ai/install.sh | sh
+
+# Download a model (Llama 3 is a good starting point)
+ollama pull llama3
+
+# Run a model
+ollama run llama3
+```
+
+Once Ollama is running, you can point tools that support local endpoints at `http://localhost:11434`.
+
+**LM Studio** provides a graphical interface for downloading and running local models. It's better suited for non-technical users who don't want to work in the terminal. Download from [lmstudio.ai](https://lmstudio.ai), browse the model library, and run a model with a single click. LM Studio also exposes a local API endpoint compatible with OpenAI's API format.
+
+### Pointing local tools at your vault
+
+Local models don't have a built-in file access mechanism like Claude Code's filesystem integration. The most straightforward approach is to copy note content into the local model's chat interface directly, or to use a tool like [Open WebUI](https://github.com/open-webui/open-webui) that can read local files.
+
+For vault-wide operations, a local model is less capable than Claude Code — it can't navigate your folder structure, update indexes, or follow a complex multi-step workflow reliably. Local AI works best for single-note tasks: summarizing one document, answering a question about a specific note's content, or drafting text you'll paste into a note yourself.
+
+### Trade-offs
+
+| | Claude Code | Local model (Ollama/LM Studio) |
+|---|---|---|
+| Capability | High | Moderate to low |
+| Privacy | Cloud-processed | Fully local |
+| Speed | Fast | Slower (depends on hardware) |
+| Cost | API pricing | Free (after hardware) |
+| Vault integration | Native | Manual |
+| Offline use | No | Yes |
+
+<Note>
+  When you use Claude Code with sensitive notes, your note content is sent to Anthropic's API for processing. If you have notes that contain confidential information — client data, personal health information, proprietary business details — consider either using a local model for those notes or keeping that content in a separate, air-gapped vault that you don't use with Claude Code.
+</Note>
+
+## Multi-vault strategies
+
+### When to use multiple vaults
+
+One vault handles most situations. Claude Code can navigate a well-structured vault of thousands of notes efficiently, and keeping everything in one place makes cross-domain linking and weekly reviews easy. Split into multiple vaults only when you have a concrete reason.
+
+Concrete reasons to split:
+
+- **Separate security requirements:** Work notes that belong on a company device shouldn't share a vault with personal notes.
+- **Collaboration:** Sharing a vault with a team requires different access control than a personal knowledge base.
+- **Genuinely separate life domains:** Some people find that keeping work and personal knowledge in separate vaults reduces cognitive overhead. This is personal preference — there's no objective benefit unless you also have security or collaboration requirements.
+
+### Common vault patterns
+
+**Two vaults: work and personal.** The most common split. Work vault lives on your work machine or company-managed storage. Personal vault lives on your personal machine. Claude Code is configured separately for each with its own `CLAUDE.md`.
+
+**One vault per project type.** A vault for client work, a vault for creative projects, a vault for learning. This gets unwieldy quickly — you lose the ability to link across contexts and the weekly review spans multiple vaults.
+
+**One vault for everything.** The simplest approach and often the best. Structure compensates for scale. A single `CLAUDE.md` plus well-maintained `index.md` files in each folder handles a large vault efficiently.
+
+### CLAUDE.md per vault
+
+Each vault has its own `CLAUDE.md`. This is one of the benefits of multiple vaults — each context gets its own instructions without compromise. A work vault's `CLAUDE.md` can specify client naming conventions, confidentiality handling, and project folder structure. A personal vault's `CLAUDE.md` can specify how to handle journal entries, personal projects, and reading notes differently.
+
+The limitation is that Claude Code operates within one vault at a time. It can't link across vaults, reference notes from another vault, or include another vault's content in a weekly review. If cross-vault linking matters to you, one vault is the better choice.
+
+### The cross-vault linking problem
+
+The main cost of multiple vaults is fragmentation. If your work research is in one vault and your personal research is in another, Claude Code can't consolidate them. A meeting note in your work vault can't link to a related concept in your personal vault. Weekly reviews only cover one vault at a time.
+
+Before splitting, ask: do I genuinely need separate vaults, or do I just need better folder structure within one vault? Usually the answer is better folder structure.
+
+<Tip>
+  Start with one vault. Run it until it reaches 1,000+ notes and you feel genuine friction from mixing contexts. Most people never hit that point. The overhead of managing two vaults — two `CLAUDE.md` files to maintain, two Git repositories, two sets of indexes — is rarely worth it compared to a well-organized single vault.
+</Tip>

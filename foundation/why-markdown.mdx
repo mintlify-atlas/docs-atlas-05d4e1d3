@@ -1,0 +1,114 @@
+---
+title: "Why Markdown Is the Native Interface for AI Agents"
+description: "AI agents read and write Markdown natively — no embedding, no indexing required. Learn why the simplest format is the most powerful for AI knowledge systems."
+---
+
+The most important architectural decision in an AI-powered knowledge system isn't which AI model you use or which retrieval pipeline you build — it's the file format. Markdown is human-readable, machine-readable, universally supported, trivially versionable, and requires zero preprocessing for an AI agent to work with it. That combination of properties is rare, and it's why Markdown has emerged as the native interface for AI memory.
+
+## What Markdown gets right
+
+Plain Markdown files have properties that almost no other format matches all at once:
+
+- **Human-readable without tooling** — you can open a `.md` file in any text editor and read it directly. No application required, no rendering step needed.
+- **Machine-readable without parsing complexity** — AI models are trained on vast quantities of Markdown. They understand headers, lists, code blocks, and emphasis natively, without needing a parser or schema.
+- **Structured but flexible** — Markdown imposes enough structure (headings, sections, lists) for an AI to navigate a document, without requiring a rigid schema that breaks when your needs change.
+- **No proprietary format** — a `.md` file is a text file. It will be readable in 50 years. It is not tied to any application, service, or company.
+- **Trivially versionable with Git** — because Markdown is plain text, `git diff` produces meaningful, human-readable diffs. You get full version history of your knowledge base with no special tooling.
+
+<Note>
+  AI agents like Claude Code don't need to "understand" Markdown through a special parser. They read it the same way they read source code — as structured text — and respond in the same format.
+</Note>
+
+## Three independent teams reached the same conclusion
+
+The strongest evidence that Markdown is the right format for AI memory isn't theoretical — it's empirical. Three major AI projects, developed by completely separate teams for different purposes, all chose Markdown files independently:
+
+<CardGroup cols={3}>
+  <Card title="Manus" icon="building">
+    An AI agent system acquired by Meta for approximately $2 billion. Stores agent memory and context as Markdown files — not in a vector database, not in a relational database.
+  </Card>
+  <Card title="OpenClaw" icon="star">
+    An open-source AI agent framework with 355,000+ GitHub stars. Uses Markdown files for persistent agent memory across sessions.
+  </Card>
+  <Card title="Claude Code" icon="terminal">
+    Anthropic's agentic coding assistant. Uses `CLAUDE.md` files as its primary mechanism for loading project context and maintaining memory.
+  </Card>
+</CardGroup>
+
+These decisions were made independently, without coordination. When three separate billion-dollar projects converge on the same architectural choice, it's a signal that the choice reflects something real about how AI agents work best — not a trend or a coincidence.
+
+## Why not vector databases?
+
+Vector databases (and the RAG pipelines built on top of them) are often proposed as the solution to AI knowledge retrieval. They have real use cases — but personal knowledge management is not one of them.
+
+<AccordionGroup>
+  <Accordion title="Embeddings go stale">
+    When you update a note, its embedding in the vector database becomes outdated. Keeping embeddings fresh requires re-running the embedding model every time a file changes. In an active knowledge base you edit daily, this is a constant maintenance burden.
+  </Accordion>
+  <Accordion title="RAG adds complexity without proportional benefit">
+    A RAG pipeline requires: an embedding model, a vector store, a retrieval step, a re-ranking step, and careful tuning of chunk size and overlap. Each component is a failure point. For a personal knowledge base, you're adding this complexity to solve a problem that direct file access doesn't have.
+  </Accordion>
+  <Accordion title="Retrieval depends on query quality">
+    RAG retrieves notes based on semantic similarity to your query. This means you still need to know what you're looking for and phrase your query well. The retrieval model doesn't reason — it matches. An LLM reading your files directly can reason about what's relevant, even when the phrasing doesn't match.
+  </Accordion>
+  <Accordion title="Markdown is already greppable">
+    An AI agent can search your entire Markdown vault in milliseconds using standard file search — no index required. The vault is always up to date because the files are the index.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  Karpathy's core argument, referenced throughout this guide: instead of building RAG to retrieve your notes, let the LLM directly maintain your knowledge base. This approach has been validated at 400,000+ character scale.
+</Note>
+
+## What a good Markdown knowledge note looks like
+
+A well-structured Markdown note gives an AI agent immediate context: what this is, when it happened, what was decided, and what comes next. Here's a simple example:
+
+```markdown
+# Project Kickoff — Payments Redesign
+
+**Date**: 2026-03-15  
+**Attendees**: Maya (PM), Jordan (Eng), Sam (Design)
+
+## Decisions made
+
+- We will use Stripe for payment processing (not Paddle)
+- MVP scope: card payments only, no Apple Pay in v1
+- Target launch: end of Q2
+
+## Open questions
+
+- [ ] Jordan to confirm Stripe fee structure by EOW
+- [ ] Sam to share initial wireframes by 2026-03-22
+
+## Context
+
+This redesign replaces the legacy payment flow built in 2021.
+The main driver is the shift to subscription pricing in Q1.
+
+## Related notes
+
+- [[Subscription Pricing Decision — 2026-01-08]]
+- [[Legacy Payments Architecture — 2024-11-30]]
+```
+
+An AI agent reading this note immediately knows the topic, the date, the participants, what was decided, what is still open, and which other notes are relevant. No embedding required. No query needed. The structure does the work.
+
+<Tip>
+  You don't need to write perfectly structured notes from the start. Claude Code can help you restructure and standardize existing notes as part of your normal workflow.
+</Tip>
+
+## The right foundation
+
+Markdown is not a compromise or a lowest-common-denominator choice. It's the format that best matches how AI agents work, how version control works, and how long-term file portability works — all at once.
+
+Obsidian stores everything as plain Markdown files in a local folder. That's why it's the right foundation.
+
+<CardGroup cols={2}>
+  <Card title="Set up Obsidian" icon="rocket" href="/getting-started/obsidian-setup">
+    Get Obsidian installed and your vault configured in under 40 minutes.
+  </Card>
+  <Card title="Connect Claude Code" icon="terminal" href="/getting-started/claude-code-setup">
+    Connect Claude Code to your vault and run your first AI-assisted knowledge operation.
+  </Card>
+</CardGroup>

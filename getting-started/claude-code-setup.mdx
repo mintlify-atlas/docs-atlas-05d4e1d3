@@ -1,0 +1,120 @@
+---
+title: "Connect Claude Code to Your Obsidian Vault for AI Notes"
+description: "Install Claude Code, point it at your Obsidian vault folder, and run your first AI command to read, write, and maintain notes from the terminal."
+---
+
+Claude Code is Anthropic's terminal-based AI coding agent. Unlike chatbots or plugins that work through a UI, Claude Code runs directly in your terminal and reads files from whatever folder you open it in. For an Obsidian vault — which is just a folder of Markdown files — this is the ideal interface: Claude Code can browse your notes, write new ones, update indexes, and reorganize content without any special integration or plugin setup.
+
+## Connect Claude Code to your vault
+
+<Steps>
+  <Step title="Install Claude Code">
+    Claude Code requires Node.js 18 or later. If you don't have Node.js installed, download it from [nodejs.org](https://nodejs.org) first.
+
+    Then install Claude Code globally:
+
+    ```bash
+    npm install -g @anthropic/claude-code
+    ```
+
+    This installs the `claude` command. You'll also need an Anthropic API key — if you don't have one yet, create an account at [console.anthropic.com](https://console.anthropic.com) and generate a key. Set it as an environment variable:
+
+    ```bash
+    export ANTHROPIC_API_KEY=your-key-here
+    ```
+
+    Add this line to your shell profile (`.zshrc`, `.bashrc`, or equivalent) so it persists across sessions.
+
+    <Warning>
+      Claude Code uses the Anthropic API and charges per token. A typical session involving reading and writing several notes costs a few cents. Heavy usage — such as processing a large vault or running long research sessions — can add up. Check [Anthropic's pricing page](https://www.anthropic.com/pricing) and consider setting a monthly spend limit in the API console.
+    </Warning>
+  </Step>
+
+  <Step title="Open your vault folder in the terminal">
+    Navigate to your vault directory:
+
+    ```bash
+    cd ~/vaults/my-knowledge
+    ```
+
+    Replace `~/vaults/my-knowledge` with the actual path to your Obsidian vault. This is the folder that contains your `CLAUDE.md` file and your note folders.
+  </Step>
+
+  <Step title="Start a Claude Code session">
+    Run:
+
+    ```bash
+    claude
+    ```
+
+    Claude Code starts an interactive session in your terminal. The prompt looks like:
+
+    ```
+    > 
+    ```
+
+    You're now running Claude Code inside your vault. All file paths it references are relative to this folder.
+  </Step>
+
+  <Step title="Let Claude Code read your CLAUDE.md">
+    Claude Code automatically reads `CLAUDE.md` in the current directory when it starts a session. This file gives Claude Code the context it needs: what your vault is for, what the folders contain, and any conventions to follow.
+
+    If you haven't created a `CLAUDE.md` yet, follow the [Obsidian setup guide](/getting-started/obsidian-setup) first.
+
+    <Tip>
+      Claude Code also finds `index.md` files inside each subfolder. Keeping an `index.md` in each folder — a table of contents listing the notes inside — lets Claude Code navigate large vaults without reading every file. The [vault architecture guide](/getting-started/vault-architecture) explains how to structure these.
+    </Tip>
+  </Step>
+
+  <Step title="Run your first command">
+    Test that everything is working:
+
+    ```
+    List all notes in my vault
+    ```
+
+    Claude Code reads your folder structure and returns a summary. If you've created any notes, it will list them. If the vault is mostly empty, it will describe the structure it found.
+
+    Try a second command to confirm it's reading your context file:
+
+    ```
+    What is this vault for and how is it organized?
+    ```
+
+    Claude Code should describe your vault based on the content in `CLAUDE.md`. If the response matches what you wrote in that file, the setup is working correctly.
+  </Step>
+</Steps>
+
+## Example CLAUDE.md
+
+This is the minimal `CLAUDE.md` that gives Claude Code enough context to work effectively:
+
+```markdown
+# My Knowledge Vault
+
+## What this is
+My personal knowledge base for [topics].
+
+## Structure
+- /meetings — meeting notes, one file per meeting
+- /research — research notes by topic
+- /journal — daily journal entries
+- /projects — active project notes
+
+## Conventions
+- All dates in YYYY-MM-DD format
+- Tags using #tag format
+```
+
+Edit the `[topics]` placeholder and adjust the folder list to match your actual structure. The more specific you are, the better Claude Code performs when creating new notes or reorganizing existing ones.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Design your vault architecture" icon="folder-tree" href="/getting-started/vault-architecture">
+    Learn how to structure folders and index files so Claude Code can navigate efficiently as your vault grows.
+  </Card>
+  <Card title="Core techniques" icon="file-code" href="/core/claude-md-index">
+    Go deeper on CLAUDE.md and index.md — the two files that do 80% of the work.
+  </Card>
+</CardGroup>

@@ -1,122 +1,84 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Obsidian + Claude Code: AI Second Brain",
+  "theme": "willow",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#7c7c7c",
+    "light": "#0a0a0a",
+    "dark": "#c7c7c7"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/ef8470ca-1f92-4a07-bc8f-26aa045ca387.png",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/alchaincyf/obsidian-ai-orange-book"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/alchaincyf/obsidian-ai-orange-book"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "The Guide",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Introduction",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "preface"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Foundation",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "foundation/information-graveyard",
+              "foundation/why-obsidian",
+              "foundation/why-markdown"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Getting Started",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "getting-started/obsidian-setup",
+              "getting-started/claude-code-setup",
+              "getting-started/vault-architecture"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Core Techniques",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "core/ai-knowledge-base",
+              "core/claude-md-index",
+              "core/karpathy-wiki-pattern"
+            ]
+          },
+          {
+            "group": "Workflows & Advanced",
+            "pages": [
+              "workflows/seven-real-workflows",
+              "workflows/plugin-ecosystem",
+              "advanced/git-version-control",
+              "advanced/custom-skills",
+              "advanced/local-ai-multi-vault"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Orange Book Series",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "About the Series",
             "pages": [
-              "api-reference/introduction"
-            ]
-          },
-          {
-            "group": "Endpoint examples",
-            "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "series/overview",
+              "series/about-the-author"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

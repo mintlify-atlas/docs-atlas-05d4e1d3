@@ -1,0 +1,94 @@
+---
+title: "Why Obsidian: The Right Foundation for AI Note-Taking"
+description: "Obsidian stores everything as plain Markdown files in a local folder — the exact format AI agents need to read, write, and maintain your knowledge base."
+---
+
+Most notes apps hide your data inside proprietary databases, cloud APIs, or synced servers that you don't control. Obsidian is different: your entire vault is a folder of plain `.md` files on your own machine. This architectural choice — which feels minor on the surface — turns out to be the reason Obsidian is the ideal foundation for AI-powered knowledge management.
+
+## Everything is a file
+
+When you take a note in Obsidian, a Markdown file appears in a folder on your filesystem. That's it. No hidden database. No encoding. No export step required to read it.
+
+This means any tool that can read files can work with your vault — including AI agents like Claude Code. There's no API to call, no plugin required, no sync to wait for. The agent opens a file, reads it, edits it, and saves it. The same operations it would perform on any codebase.
+
+<Note>
+  Claude Code treats your Obsidian vault the same way it treats a software project: as a directory of files it can navigate, read, modify, and reorganize. This is exactly why the combination works.
+</Note>
+
+## What makes Obsidian different
+
+<AccordionGroup>
+  <Accordion title="Local-first: you own your data">
+    Your vault lives on your machine. Obsidian has no mandatory cloud sync, no subscription required to access your notes, and no server that can go offline or change its pricing. Your notes remain yours — readable by any text editor, forever.
+  </Accordion>
+  <Accordion title="Plain Markdown: no lock-in">
+    Every note is a standard `.md` file. If you ever stop using Obsidian, your notes work in VS Code, Typora, Zed, or any text editor. You can grep them, version them with Git, process them with scripts, or feed them directly to an AI agent — without any export or conversion step.
+  </Accordion>
+  <Accordion title="No internet dependency for core features">
+    Obsidian's core features — editing, linking, search, graph view — work entirely offline. Your notes are available on a plane, in a basement, or when your internet is down. This reliability matters for a system you depend on daily.
+  </Accordion>
+  <Accordion title="1,000+ plugin ecosystem">
+    Obsidian has one of the largest plugin ecosystems of any notes app. While you only need a handful of plugins to work effectively with Claude Code, the ecosystem means you can extend the tool to match your workflow rather than adapting your workflow to the tool.
+  </Accordion>
+  <Accordion title="Bidirectional links">
+    Obsidian's `[[wiki-style links]]` connect notes to each other and build a graph of your knowledge. These links are stored as plain text inside your Markdown files — meaning AI agents can read, create, and follow them the same way a human would.
+  </Accordion>
+</AccordionGroup>
+
+## The right format for AI agents
+
+The central question for AI-powered knowledge management is: how does the AI access your notes? There are two broad approaches:
+
+<Tabs>
+  <Tab title="RAG (Retrieval-Augmented Generation)">
+    **How it works**: Notes are chunked, embedded into vectors, stored in a vector database, and retrieved via semantic search at query time.
+
+    **The problems**:
+    - Embeddings go stale when notes are updated
+    - Retrieval depends on query quality — you still need to ask the right question
+    - Setup is complex: embedding model, vector store, retrieval pipeline, re-ranking
+    - The AI sees fragments, not full documents with context
+    - Every update requires re-embedding
+
+    RAG is the right tool for searching large, relatively static corpora (like a product documentation site). It's the wrong tool for a personal knowledge base you update daily.
+  </Tab>
+  <Tab title="Direct file access (the Obsidian approach)">
+    **How it works**: The AI agent reads `.md` files directly from the filesystem — the same way it reads source code.
+
+    **The advantages**:
+    - No setup: files are already there
+    - Always fresh: reading a file always returns current content
+    - Full context: the agent reads the whole document, not a retrieved chunk
+    - Greppable: the agent can search across the entire vault instantly
+    - Writable: the agent can create and update notes as easily as it reads them
+
+    This is the approach used by Manus, OpenClaw, and Claude Code when storing AI memory — not because it's simpler (though it is), but because it works better.
+  </Tab>
+</Tabs>
+
+## Three independent projects reached the same conclusion
+
+Three major AI projects — developed by completely separate teams, for different purposes — all independently chose Markdown files as the storage format for AI memory:
+
+- **Manus** — an AI agent system acquired by Meta for approximately $2 billion, stores agent memory as Markdown files
+- **OpenClaw** — an open-source AI agent framework with 355,000+ GitHub stars, uses Markdown for persistent memory
+- **Claude Code** — Anthropic's agentic coding tool, uses `CLAUDE.md` files as its primary context mechanism
+
+None of these teams coordinated this decision. They arrived at it independently. When three separate billion-dollar projects converge on the same architectural choice, that's signal worth paying attention to.
+
+<Note>
+  An Obsidian vault is a folder of Markdown files. It is, structurally, the exact same format that three major AI projects use for their memory systems. You're not adapting your notes app to work with AI — the format was already correct.
+</Note>
+
+## Getting started
+
+Now that you understand why Obsidian and why Markdown, the next step is understanding Markdown itself — specifically why it's the native interface for AI agents and why simpler is better.
+
+<CardGroup cols={2}>
+  <Card title="Markdown as the AI interface" icon="file-lines" href="/foundation/why-markdown">
+    Why Markdown is the right format for AI-readable knowledge, and why vector databases overcomplicate the problem.
+  </Card>
+  <Card title="Set up Obsidian" icon="rocket" href="/getting-started/obsidian-setup">
+    Install Obsidian and get your vault configured in under 40 minutes.
+  </Card>
+</CardGroup>

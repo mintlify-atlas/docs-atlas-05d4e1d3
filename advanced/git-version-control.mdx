@@ -1,0 +1,161 @@
+---
+title: "Git Version Control for AI-Maintained Obsidian Vaults"
+description: "Set up Git to version-control your Obsidian vault, giving you a full audit trail and undo capability for every change Claude Code makes to your notes."
+---
+
+When a human edits a note, they change one file. When Claude Code processes your inbox, it might touch thirty files — creating new notes, updating indexes, adding links, renaming entries. That's a lot of changes to trust without a safety net. Git gives you that safety net: a complete history of every modification, the ability to see exactly what changed in any session, and a one-command way to roll back anything that went wrong. Setting it up takes five minutes and pays off the first time Claude Code misinterprets an instruction.
+
+## Why Git matters for AI-maintained vaults
+
+Traditional note-taking has low stakes for individual edits. AI-assisted note-taking has higher stakes because Claude Code operates at scale. A single prompt can:
+
+- Move files to the wrong folders
+- Overwrite existing notes with new content
+- Delete links that took months to accumulate
+- Create duplicate notes that fragment your knowledge
+
+None of these are catastrophes with Git. Every commit is a restore point. You can inspect any change, revert any file, and compare any two versions of a note. The Obsidian Git plugin automates commits so this protection runs in the background without any manual effort.
+
+## Initial setup
+
+<Steps>
+  <Step title="Initialize a Git repository in your vault">
+    Open your terminal, navigate to your vault folder, and initialize a repository:
+
+    ```bash
+    cd ~/path/to/your-vault
+    git init
+    git add .
+    git commit -m "initial vault"
+    ```
+  </Step>
+
+  <Step title="Create a .gitignore file">
+    Some Obsidian files should not be tracked — they change constantly and are not useful in history. Create a `.gitignore` file in your vault root:
+
+    ```text
+    .obsidian/workspace.json
+    .obsidian/workspace-mobile.json
+    .trash/
+    .DS_Store
+    Thumbs.db
+    ```
+
+    Then commit it:
+
+    ```bash
+    git add .gitignore
+    git commit -m "add gitignore for obsidian vault"
+    ```
+  </Step>
+
+  <Step title="Connect to a remote repository">
+    Create a new repository on GitHub (private is recommended for personal notes), then add it as your remote:
+
+    ```bash
+    git remote add origin https://github.com/yourusername/your-vault.git
+    git push -u origin main
+    ```
+  </Step>
+
+  <Step title="Install the Obsidian Git plugin">
+    In Obsidian, go to **Settings** → **Community Plugins** → **Browse**. Search for `Obsidian Git`, click **Install**, then **Enable**.
+  </Step>
+
+  <Step title="Configure auto-commit">
+    In the Obsidian Git plugin settings, set **Auto-commit interval** to `10` minutes and enable **Auto-push**. This creates a checkpoint every ten minutes while you're working and syncs to GitHub automatically.
+  </Step>
+</Steps>
+
+## Reviewing what Claude Code changed
+
+After a Claude Code session, you can inspect every modification before the next auto-commit:
+
+```bash
+# See which files changed
+git status
+
+# See the full diff of all changes since the last commit
+git diff
+
+# See the diff of the most recent commit (after auto-commit fires)
+git diff HEAD~1
+```
+
+To see all commits with a one-line summary:
+
+```bash
+git log --oneline
+```
+
+To see which files were changed in a specific commit:
+
+```bash
+git show --stat <commit-hash>
+```
+
+## Undoing Claude Code's changes
+
+If you want to revert a specific file to its previous state:
+
+```bash
+git checkout HEAD~1 -- path/to/file.md
+```
+
+To revert all changes from the last commit (before pushing):
+
+```bash
+git revert HEAD
+```
+
+To restore a deleted file:
+
+```bash
+git checkout HEAD -- path/to/deleted-file.md
+```
+
+<Warning>
+  `git revert` creates a new commit that undoes the previous one — it's safe to use even after pushing. Avoid `git reset --hard` on a vault you've already backed up to GitHub, as it rewrites history and can cause sync conflicts.
+</Warning>
+
+## Recommended .gitignore for Obsidian vaults
+
+```text
+# Obsidian workspace state (changes constantly, not useful in history)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Trash folder
+.trash/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Plugin data that changes frequently (optional — track if you want plugin config history)
+# .obsidian/plugins/
+```
+
+<Tip>
+  Keep `.obsidian/` tracked (except `workspace.json`) so your plugin configuration, hotkeys, and appearance settings are backed up. Only exclude the files that change on every open, which is primarily `workspace.json`.
+</Tip>
+
+## Working with branches
+
+For most personal vaults, a single `main` branch is enough. But if you want to experiment with restructuring your vault — changing folder names, reorganizing a major section — branches let you try it without risk:
+
+```bash
+# Create a branch for a vault restructure experiment
+git checkout -b restructure-experiment
+
+# If it works, merge back to main
+git checkout main
+git merge restructure-experiment
+
+# If it doesn't, just delete the branch
+git branch -d restructure-experiment
+```
+
+This is particularly useful before asking Claude Code to do a large reorganization you haven't tried before.

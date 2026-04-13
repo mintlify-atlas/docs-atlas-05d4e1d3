@@ -1,0 +1,110 @@
+---
+title: "Karpathy's Wiki Pattern: The LLM as Knowledge Compiler"
+description: "Instead of building RAG to help LLMs search your notes, let the LLM maintain a wiki directly. Here's the insight, the contrast, and how to apply it."
+---
+
+Andrej Karpathy's argument is deceptively simple: you don't need a retrieval system if the LLM already knows what's in the knowledge base — because it wrote it. This reframes the entire problem of AI-assisted knowledge management. Instead of asking how to help an LLM find your notes, ask how to let an LLM build and maintain them. The answer is a wiki pattern, and it works at scale.
+
+## The core insight
+
+Most approaches to AI-powered personal knowledge management assume retrieval as the core mechanism. You capture notes, embed them into a vector database, and at query time hope the right chunk surfaces. Karpathy's argument — demonstrated at 400,000+ character scale — is that this is solving the wrong problem.
+
+If an LLM maintains your knowledge base directly, writing and updating notes in a structured, interlinked format, then it doesn't need to retrieve anything at query time. It already has context about what's in the knowledge base because it built it. The LLM is acting as a **compiler**, not a retriever: taking raw input and compiling it into organized, interconnected knowledge.
+
+## Why RAG falls short
+
+RAG (Retrieval Augmented Generation) is a reasonable approach to querying large external corpora you don't control. For a personal knowledge base, it introduces unnecessary complexity:
+
+- You need to embed every note and keep embeddings current as notes change
+- Retrieval is probabilistic — the right chunk may not surface at query time
+- Chunking decisions affect quality in ways that are hard to tune
+- The LLM has no awareness of the knowledge base's structure, only the chunks it receives
+- Adding a new note requires reindexing, not just writing a file
+
+The wiki pattern sidesteps all of this. The knowledge base is just Markdown files. The LLM reads them directly. There is no embedding layer, no retrieval step, and no staleness problem.
+
+## How the wiki pattern works
+
+<Steps>
+  <Step title="Capture raw input">
+    You collect raw information — meeting notes, research, ideas, article excerpts — without worrying about organization.
+  </Step>
+  <Step title="The LLM synthesizes and writes">
+    You give the raw input to Claude Code with an instruction to add it to the knowledge base. Claude Code determines where it belongs, what it connects to, and how to write it in a structured, interlinked way.
+  </Step>
+  <Step title="Knowledge accumulates in structured form">
+    Over time, the knowledge base grows as a set of interlinked wiki pages. Each page is well-formed, consistently structured, and connected to related pages via wiki-links.
+  </Step>
+  <Step title="Query by reading, not retrieving">
+    When you need information, Claude Code reads the relevant page or folder directly. No retrieval step. No probability. Just structured knowledge in plain text.
+  </Step>
+</Steps>
+
+## The two approaches compared
+
+<Tabs>
+  <Tab title="RAG approach">
+    ```text
+    1. You write a note
+    2. Note is chunked into fragments
+    3. Fragments are embedded into a vector database
+    4. Index is updated (must be kept in sync)
+    5. At query time: embed the query, retrieve top-k chunks
+    6. Hope the right chunk surfaces
+    7. LLM generates a response from retrieved chunks
+    ```
+
+    The LLM never has a holistic view of the knowledge base. It sees only what retrieval surfaces, and retrieval is imperfect.
+  </Tab>
+  <Tab title="Wiki pattern">
+    ```text
+    1. You capture raw input
+    2. LLM synthesizes and writes a structured wiki page
+    3. LLM links the page to related pages it already knows about
+    4. LLM updates the folder index
+    5. At query time: LLM reads the relevant page(s) directly
+    6. LLM generates a response from complete, structured knowledge
+    ```
+
+    The LLM has full context about what's in the knowledge base because it wrote and organized it.
+  </Tab>
+</Tabs>
+
+## A practical example
+
+Suppose you've been researching transformer architectures and have accumulated a folder of raw notes, papers, and article snippets. You want Claude Code to compile this into a structured wiki page.
+
+```text
+Read everything in my research/transformers/ folder. Compile what you know
+into a single well-structured wiki page at research/transformers/overview.md.
+Include:
+- A summary of the core architecture and how it works
+- Key variants (BERT, GPT, T5) and their differences
+- Important papers and what each contributed
+- Open questions I've noted in my raw notes
+- [[wiki-links]] to related topics in my vault
+
+After writing the overview, update research/index.md.
+```
+
+Claude Code reads your raw notes, synthesizes them into a structured overview, connects it to related topics in your vault, and updates the index. The result is not a retrieved chunk — it's a compiled knowledge artifact that you and Claude Code can build on in future sessions.
+
+## Why Obsidian is the right substrate
+
+The wiki pattern works particularly well with Obsidian because Obsidian's format — Markdown with `[[wiki-links]]` — is exactly what LLMs produce naturally. There is no translation layer between how Claude Code thinks about interlinked knowledge and how Obsidian renders it.
+
+When Claude Code writes `[[transformer-architecture]]`, Obsidian renders it as a clickable link. When Claude Code creates a new page, it appears in Obsidian's graph view. The LLM's output is natively the right format for the tool.
+
+<Note>
+  This is the same reason Manus, OpenClaw, and Claude Code all independently chose Markdown files for AI memory: Markdown is the native interface for LLM output. Obsidian is simply the best tool for working with a Markdown vault as a human.
+</Note>
+
+## Compiling a topic on demand
+
+One of the most useful applications of the wiki pattern is asking Claude Code to compile everything it knows about a topic across your entire vault.
+
+<Tip>
+  Try this prompt periodically: "Read the notes in my research/[topic] folder and compile a summary of everything I know about this topic. Include what's settled, what's uncertain, and what questions remain open. Write it as a new page called overview.md in that folder." This turns scattered notes into a coherent knowledge artifact in seconds.
+</Tip>
+
+This is the compiler metaphor made concrete: you have raw source material scattered across files, and Claude Code compiles it into a structured artifact you can actually use.

@@ -1,0 +1,139 @@
+---
+title: "The Four Obsidian Plugins You Need for AI Workflows"
+description: "The four Obsidian plugins that work alongside Claude Code: Git for backups, Dataview for queries, Templater for templates, Omnisearch for retrieval."
+---
+
+Obsidian has over 1,000 community plugins. This is both its greatest strength and its biggest trap. The paradox is real: more choice produces less clarity. Spend an afternoon browsing the plugin list and you'll find something compelling for every conceivable use case — zettelkasten linking, spaced repetition, canvas mind-mapping, PDF annotation, task management, habit tracking. You can install twenty plugins and feel productive without writing a single useful note.
+
+The approach here is different. When Claude Code is handling your filing, linking, and organization, most plugins are redundant. The question isn't "what can this plugin do?" but "does this plugin do something Claude Code can't?" That narrows 1,000 plugins to four.
+
+## The four essential plugins
+
+<CardGroup cols={2}>
+  <Card title="Obsidian Git" icon="code-branch">
+    Automatic vault backups to GitHub. Claude Code writes; Git tracks every change.
+  </Card>
+  <Card title="Dataview" icon="table">
+    Query your vault like a database. See all recent meetings, active projects, or tagged notes in seconds.
+  </Card>
+  <Card title="Templater" icon="file-code">
+    File templates with dynamic content. Create consistent note structures that Claude Code can populate.
+  </Card>
+  <Card title="Omnisearch" icon="magnifying-glass">
+    Full-text search that actually works. Find anything yourself without asking Claude Code.
+  </Card>
+</CardGroup>
+
+## Obsidian Git
+
+Obsidian Git connects your vault to a GitHub repository and commits your changes automatically at a set interval. When Claude Code is modifying dozens of files in a single session, Git gives you a complete audit trail and the ability to undo anything.
+
+**Why it matters for AI workflows:** Claude Code can add, edit, and reorganize files across your vault in a single command. Without version control, a misunderstood instruction could be hard to reverse. With Git, every session is recoverable.
+
+**Installation:**
+
+<Steps>
+  <Step title="Open Settings">
+    In Obsidian, go to **Settings** → **Community Plugins** → **Browse**.
+  </Step>
+  <Step title="Search and install">
+    Search for `Obsidian Git`, then click **Install**, then **Enable**.
+  </Step>
+  <Step title="Initialize a repository">
+    Open the command palette (`Cmd/Ctrl+P`) and run `Obsidian Git: Initialize a new repo`. Follow the prompts to connect to a GitHub repository.
+  </Step>
+  <Step title="Set auto-commit interval">
+    In the plugin settings, set **Auto-commit interval** to `10` minutes. This creates a rolling checkpoint every ten minutes while you're working.
+  </Step>
+</Steps>
+
+**Key usage:** After a Claude Code session, run `git log --oneline` in your terminal to see exactly what changed. Use `git diff HEAD~1` to review the full diff before your last commit.
+
+## Dataview
+
+Dataview lets you write queries against your vault's metadata — tags, frontmatter fields, file names, creation dates — and render the results as dynamic tables, lists, or task views. It turns your vault into a queryable database without any external infrastructure.
+
+**Why it matters for AI workflows:** Claude Code can add structured frontmatter to every note it creates. Dataview makes that structure visible and useful — without needing to ask Claude Code to read and summarize folders for you.
+
+**Installation:**
+
+<Steps>
+  <Step title="Open Settings">
+    Go to **Settings** → **Community Plugins** → **Browse**.
+  </Step>
+  <Step title="Search and install">
+    Search for `Dataview`, click **Install**, then **Enable**.
+  </Step>
+  <Step title="Enable JavaScript queries">
+    In the Dataview plugin settings, enable **Enable JavaScript Queries** for advanced use.
+  </Step>
+</Steps>
+
+**Key usage:** Add a Dataview block to your `meetings/index.md` to always show the most recent meetings:
+
+````markdown
+```dataview
+TABLE file.ctime, tags FROM "meetings" SORT file.ctime DESC
+```
+````
+
+Claude Code can help you write more complex Dataview queries. Just describe what you want to see and ask it to write the query.
+
+## Templater
+
+Templater extends Obsidian's built-in template system with dynamic content — current date, cursor placement, file name prompts, and custom JavaScript functions. It lets you create note templates that are pre-structured and ready to fill in.
+
+**Why it matters for AI workflows:** Claude Code and Templater complement each other. Templater handles the structural scaffolding (creating the file from the right template with today's date already filled in), while Claude Code fills in the content. Neither replaces the other.
+
+**Installation:**
+
+<Steps>
+  <Step title="Open Settings">
+    Go to **Settings** → **Community Plugins** → **Browse**.
+  </Step>
+  <Step title="Search and install">
+    Search for `Templater`, click **Install**, then **Enable**.
+  </Step>
+  <Step title="Set your templates folder">
+    In Templater settings, set **Template folder location** to a `templates/` folder in your vault.
+  </Step>
+</Steps>
+
+**Key usage:** Create a `templates/meeting.md` with standard sections (Attendees, Agenda, Decisions, Action Items) and a `<% tp.date.now("YYYY-MM-DD") %>` placeholder for the date. When Claude Code processes meeting notes, it can use this structure as its target format.
+
+## Omnisearch
+
+Omnisearch provides fast, full-text search across your entire vault — including content inside files, not just filenames. Obsidian's built-in search works, but Omnisearch indexes more thoroughly and surfaces results faster.
+
+**Why it matters for AI workflows:** There are times you want to find something yourself — quickly, without prompting Claude Code. Omnisearch handles that. It also integrates with Obsidian's Quick Switcher, so you can find any note by content with a single shortcut.
+
+**Installation:**
+
+<Steps>
+  <Step title="Open Settings">
+    Go to **Settings** → **Community Plugins** → **Browse**.
+  </Step>
+  <Step title="Search and install">
+    Search for `Omnisearch`, click **Install**, then **Enable**.
+  </Step>
+</Steps>
+
+**Key usage:** Press `Cmd/Ctrl+Shift+O` (or your configured shortcut) to open Omnisearch. Type any phrase from any note and it appears instantly.
+
+---
+
+<Note>
+  You do not need Obsidian Sync, Obsidian Publish, or most other plugins in the community list. Sync is handled by Git (with Obsidian Git). Publishing is out of scope for a personal knowledge base. The rest add complexity that Claude Code either handles directly or makes unnecessary.
+</Note>
+
+<AccordionGroup>
+  <Accordion title="What about Canvas?">
+    Canvas is Obsidian's built-in visual mapping feature. It's useful for some workflows, but it creates `.canvas` files that Claude Code doesn't read or write in any structured way. For visual organization, it's a fine tool to use occasionally — just don't expect it to integrate with your AI workflows.
+  </Accordion>
+  <Accordion title="What about Excalidraw?">
+    Excalidraw embeds a drawing canvas in your vault. The drawings are stored as JSON inside Markdown files. Claude Code won't touch them. Use Excalidraw if you want to sketch diagrams, but keep it separate from your text-based knowledge base.
+  </Accordion>
+  <Accordion title="What about Zettelkasten plugins?">
+    Plugins like Zettlekasten Prefixer or various linking tools automate note ID creation and cross-linking in the classic Zettelkasten style. Claude Code handles linking natively — it can read your vault, find related notes, and add wikilinks without a dedicated plugin. These plugins add complexity for a workflow that Claude Code already covers.
+  </Accordion>
+</AccordionGroup>

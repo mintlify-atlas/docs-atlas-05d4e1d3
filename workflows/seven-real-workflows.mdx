@@ -1,0 +1,121 @@
+---
+title: "7 Real Workflows: Copy-Paste Prompts for Daily Use"
+description: "Specific, copy-paste prompts for seven Obsidian workflows — from meeting notes and research capture to weekly reviews and inbox processing."
+---
+
+These workflows were built through real use, not theory. Each one emerged from a specific friction point: raw notes that never got filed, research that vanished into a folder, weekly reviews that never happened. The prompts below are designed to be copied directly into Claude Code with minimal modification. Over time, you'll customize them to match your vault's folder names and conventions, but they work as-is on day one.
+
+<AccordionGroup>
+  <Accordion title="1. Meeting notes capture">
+    **What it's for:** Turning raw, unstructured notes from a meeting into a properly formatted, filed note that links to related content in your vault.
+
+    **When to use it:** Immediately after a meeting, while the context is fresh. Paste your rough notes — bullet points, fragments, whatever you captured — and let Claude Code do the formatting and filing.
+
+    **Prompt:**
+    ```text
+    I just had a meeting with [team] about [topic]. Here are my raw notes: [paste]. Please create a structured meeting note in my meetings folder, update the meetings index, and link to any related notes.
+    ```
+
+    **What Claude Code does:** Reads your `meetings/index.md` to understand the existing structure, creates a new file with a consistent naming convention (e.g., `2024-01-15-team-topic.md`), formats your raw notes into sections (attendees, decisions, action items, open questions), updates the meetings index to include the new file, and adds wikilinks to any related notes it finds in the vault.
+
+    **Result:** A clean, linked meeting note that fits your existing structure — filed in under 30 seconds.
+  </Accordion>
+
+  <Accordion title="2. Research synthesis">
+    **What it's for:** Adding newly read articles, papers, or resources to your knowledge base in a way that connects to what you already know.
+
+    **When to use it:** After reading anything you want to retain — an article, a paper, a long thread. Paste the highlights you noted while reading.
+
+    **Prompt:**
+    ```text
+    I just read this article about [topic]. Key points: [paste highlights]. Please add this to my research folder under [topic], updating or creating the relevant note.
+    ```
+
+    **What Claude Code does:** Checks whether a note for this topic already exists in your research folder. If it does, it adds the new information to the existing note rather than creating a duplicate. If not, it creates a new note with a summary, key points, source reference, and links to related topics. It updates the research folder's `index.md` accordingly.
+
+    **Result:** Your research folder grows incrementally. Each topic has one authoritative note that accumulates knowledge over time, not a pile of separate files.
+  </Accordion>
+
+  <Accordion title="3. Daily journal">
+    **What it's for:** Filing end-of-day reflections and automatically surfacing connections to active projects.
+
+    **When to use it:** At the end of the day, or whenever you want to capture a reflection. The prompt is intentionally open — write whatever is on your mind.
+
+    **Prompt:**
+    ```text
+    Today's journal: [paste]. Please file this in my journal folder and note any connections to active projects.
+    ```
+
+    **What Claude Code does:** Creates a dated journal entry (`journal/2024-01-15.md`), updates the journal index, and reads your projects folder to identify any mentions of or connections to active projects. It adds links to those projects at the bottom of the journal entry, so a later review can trace the thread.
+
+    **Result:** Daily reflections that are automatically woven into the rest of your knowledge base. You can later ask Claude Code to summarize a month of journals and surface recurring themes.
+  </Accordion>
+
+  <Accordion title="4. Project kickoff">
+    **What it's for:** Turning a brain dump about a new project into a structured project file with goals, stakeholders, open questions, and next steps.
+
+    **When to use it:** When you're starting something new and need to get it out of your head and into the system. Write freely — you don't need to organize your thoughts first.
+
+    **Prompt:**
+    ```text
+    Starting a new project: [description]. Please create a project note with goals, key stakeholders, open questions, and next steps.
+    ```
+
+    **What Claude Code does:** Creates a new project file in your projects folder, structures your brain dump into standard sections (goals, stakeholders, open questions, next steps, related notes), and updates the projects index. It infers the project name from your description and uses it as the filename.
+
+    **Result:** A clean project file ready to use as a home base for all notes related to that project. Future meeting notes and research can link back to it.
+  </Accordion>
+
+  <Accordion title="5. Weekly review">
+    **What it's for:** Getting a summary of everything added to your vault in the past week — meetings, research, project progress, and items that need follow-up.
+
+    **When to use it:** Once a week, typically on Friday afternoon or Sunday evening. No need to prepare anything — Claude Code reads the vault directly.
+
+    **Prompt:**
+    ```text
+    Please review everything added to my vault this week and give me a summary: what meetings happened, what research was added, what project progress was made, and what needs follow-up.
+    ```
+
+    **What Claude Code does:** Reads file modification timestamps across your meetings, research, journal, and projects folders. It compiles a structured summary organized by category, flags any items that appear to need action (open questions, unresolved action items), and optionally suggests what to prioritize next week.
+
+    **Result:** A weekly review that takes 10 seconds to generate instead of 30 minutes to write manually. Over time this becomes one of the highest-value workflows in the system.
+  </Accordion>
+
+  <Accordion title="6. Knowledge consolidation">
+    **What it's for:** Compiling everything you've accumulated on a topic into a single, comprehensive master note.
+
+    **When to use it:** When a topic has grown across multiple notes and you want to synthesize them. Also useful before writing something on a topic — consolidation first gives you a complete picture.
+
+    **Prompt:**
+    ```text
+    Please read all notes related to [topic] and compile a comprehensive summary note in my research folder.
+    ```
+
+    **What Claude Code does:** Searches the vault for all notes that mention or relate to the topic. Reads each one, then writes a new master note that synthesizes the content — avoiding duplication, organizing by subtopic, and linking back to the source notes. The original notes are preserved; this creates an additional synthesis layer.
+
+    **Result:** A single note that captures everything you know about a topic, built from months of accumulated fragments. This is the Karpathy wiki pattern in action — the LLM as compiler, not retriever.
+  </Accordion>
+
+  <Accordion title="7. Inbox processing">
+    **What it's for:** Routing a pile of unorganized notes to the right folders and updating indexes automatically.
+
+    **When to use it:** When you've accumulated unsorted notes — quick captures, ideas, quotes — and need to process them. You can paste them directly or point Claude Code at an inbox folder.
+
+    **Prompt:**
+    ```text
+    I have these unorganized notes in my inbox: [paste]. Please file each to the appropriate folder and update indexes.
+    ```
+
+    **What Claude Code does:** Reads your `CLAUDE.md` to understand your folder structure, then analyzes each note and routes it to the most appropriate folder. It creates new files for each note, applies consistent naming conventions, and updates the `index.md` of each destination folder. If a note is ambiguous, it asks rather than guessing.
+
+    **Result:** An empty inbox. Notes that were sitting as unprocessed fragments become properly linked entries in your knowledge base.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Start with the meeting notes workflow — it delivers immediate value and helps you learn the system quickly. Run it after your next meeting and you'll see the pattern that applies to all the other workflows.
+</Tip>
+
+<Note>
+  These prompts reference generic folder names like `meetings/`, `research/`, and `projects/`. Replace them with your actual folder names as defined in your `CLAUDE.md`. The more your prompts match your vault structure, the more precisely Claude Code will file and link your notes.
+</Note>

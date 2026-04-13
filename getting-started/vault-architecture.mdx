@@ -1,0 +1,95 @@
+---
+title: "Design Your Obsidian Vault Structure for AI Navigation"
+description: "Structure your Obsidian vault with CLAUDE.md and index.md files so Claude Code can navigate, maintain, and extend your knowledge base without getting lost."
+---
+
+Claude Code navigates your vault the same way a developer navigates an unfamiliar codebase: it reads key files to understand the structure, then works within that structure. If your vault is an unorganized pile of files, Claude Code has to read everything to find anything — which is slow and expensive. With a small amount of deliberate structure, Claude Code can navigate thousands of notes efficiently, maintain folder indexes automatically, and add new content exactly where it belongs.
+
+## The two key files
+
+Two files do most of the work:
+
+**`CLAUDE.md`** sits in the vault root and tells Claude Code what the vault is for, what each folder contains, and any conventions to follow (date formats, naming patterns, tagging style). Claude Code reads this file at the start of every session. Think of it as a README written for your AI collaborator.
+
+**`index.md`** lives inside each subfolder and acts as a human- and AI-readable table of contents for that folder. When you ask Claude Code to add a new meeting note, it updates `meetings/index.md` automatically. When it needs to find a research note from six months ago, it reads `research/index.md` rather than scanning every file in the folder.
+
+Together, these two files let Claude Code navigate your entire vault without reading every note — which is the key to making the system work at scale.
+
+## Recommended folder structure
+
+Start with this structure:
+
+```
+my-vault/
+├── CLAUDE.md          ← vault context for Claude Code
+├── index.md           ← root index
+├── meetings/
+│   ├── index.md       ← meetings index (auto-maintained by Claude Code)
+│   └── 2024-01-15-product-sync.md
+├── research/
+│   ├── index.md
+│   └── llm-architectures.md
+├── projects/
+│   ├── index.md
+│   └── website-redesign.md
+└── journal/
+    ├── index.md
+    └── 2024-01-15.md
+```
+
+Each top-level folder serves a distinct purpose, contains its own `index.md`, and holds flat files — no subfolders within subfolders to start.
+
+## Design principles
+
+**Flat within folders.** Avoid nesting folders inside folders. A structure like `meetings/2024/Q1/january/` looks organized but makes Claude Code work harder to find things. Keep all meeting notes directly inside `meetings/` and use the file name to encode the date.
+
+**One file per topic, meeting, or day.** Each note should cover one thing. A single `research/llm-architectures.md` file that Claude Code can update over time is more useful than dozens of small files about the same topic.
+
+**Meaningful file names.** Use names that describe the content. For time-based content (meetings, journal entries), prefix with the date in `YYYY-MM-DD` format so files sort chronologically:
+
+```
+meetings/
+├── 2024-01-15-product-sync.md
+├── 2024-01-22-investor-update.md
+└── 2024-02-03-team-retrospective.md
+```
+
+For topic-based content (research, projects), use descriptive names without dates:
+
+```
+research/
+├── llm-architectures.md
+├── prompt-engineering-patterns.md
+└── vector-databases-overview.md
+```
+
+<Tip>
+  Don't try to design the perfect structure upfront. Start with five folders: `meetings/`, `research/`, `projects/`, `journal/`, and `inbox/`. Use `inbox/` for notes that don't fit yet. After a month of use, you'll have a clear picture of what categories your notes actually fall into — and you can ask Claude Code to help you reorganize.
+</Tip>
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="How deep should I nest folders?">
+    One level deep is almost always enough. A structure with a single layer of top-level folders (meetings, research, projects, journal) is easier for both you and Claude Code to navigate than a multi-level hierarchy. If a folder grows very large — more than 100 notes — consider splitting it into two sibling folders rather than adding a subfolder. For example, `research/` could split into `research-ai/` and `research-business/`.
+  </Accordion>
+
+  <Accordion title="Should I use tags or folders?">
+    Use folders for primary organization and tags for secondary attributes. Folders answer "what kind of thing is this?" (a meeting, a research note, a project). Tags answer "what properties does this have?" (a note might be in `research/` and tagged `#todo` or `#published`). Claude Code handles both, but it navigates folders more efficiently than it scans for tags across the vault.
+  </Accordion>
+
+  <Accordion title="How many notes per folder before I split?">
+    There's no hard limit, but around 50–100 notes is a reasonable point to consider splitting a folder. The real signal is whether the `index.md` for that folder is getting hard to scan — if you can't find what you're looking for in the index within a few seconds, the folder may be too large. Ask Claude Code: "My meetings folder has 80 notes. Does it need to be split, and if so, how?"
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="CLAUDE.md and index.md in depth" icon="file-code" href="/core/claude-md-index">
+    Learn exactly what to put in these two files to get the most out of Claude Code.
+  </Card>
+  <Card title="7 real workflows" icon="list-check" href="/workflows/seven-real-workflows">
+    See how this structure works in practice with copy-paste-ready prompts for common tasks.
+  </Card>
+</CardGroup>

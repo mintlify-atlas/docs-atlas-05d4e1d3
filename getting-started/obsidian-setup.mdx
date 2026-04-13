@@ -1,0 +1,107 @@
+---
+title: "Set Up Obsidian for AI-Powered Note-Taking with Claude"
+description: "Install and configure Obsidian as the foundation for your AI-powered knowledge base, ready for Claude Code to read, write, and maintain your notes."
+---
+
+By the end of this page, you'll have Obsidian installed, a vault created in the right location, and a minimal folder structure that Claude Code can immediately start working with. The whole process takes about 15 minutes and requires no paid subscriptions — Obsidian is free for personal use, and Claude Code works directly with the local files on your machine.
+
+## Install and configure Obsidian
+
+<Steps>
+  <Step title="Download and install Obsidian">
+    Go to [obsidian.md](https://obsidian.md) and download the installer for your platform. Obsidian is available for Mac, Windows, Linux, iOS, and Android.
+
+    Run the installer and open the app. You'll land on the vault selection screen.
+  </Step>
+
+  <Step title="Create your first vault">
+    Click **Create new vault** and choose a name and location for your vault folder.
+
+    <Tip>
+      Store your vault on a local SSD — not in iCloud Drive, Dropbox, or Google Drive. Cloud-synced folders can cause file conflicts when Claude Code reads and writes notes at the same time. A path like `~/vaults/my-knowledge` works well.
+    </Tip>
+
+    Obsidian creates the folder and opens an empty vault. Everything inside this folder is plain Markdown — you can open these files in any text editor, which is exactly how Claude Code accesses them.
+  </Step>
+
+  <Step title="Configure basic settings">
+    Open **Settings** (gear icon, bottom-left) and make two adjustments:
+
+    - **Editor → Spellcheck**: turn this off. Spellcheck flags code snippets and technical terms as errors, which adds noise when reviewing Claude Code's output.
+    - **Files and links → Default location for new notes**: set this to **In the folder specified below**, then choose a folder like `inbox/`. This keeps new notes from cluttering the vault root.
+
+    Everything else can stay at the default for now.
+  </Step>
+
+  <Step title="Create the basic folder structure">
+    In the left sidebar, create the following folders by right-clicking and choosing **New folder**:
+
+    ```
+    meetings/
+    research/
+    projects/
+    journal/
+    inbox/
+    ```
+
+    This structure matches the example in the [vault architecture guide](/getting-started/vault-architecture). Start with these five — you can always add more later, and Claude Code can help you reorganize as your vault grows.
+  </Step>
+
+  <Step title="Create your first CLAUDE.md file">
+    In the vault root (not inside any folder), create a new note named `CLAUDE.md`. This file tells Claude Code what your vault is for, how it's organized, and any conventions to follow.
+
+    Add this starter content:
+
+    ```markdown
+    # My Knowledge Vault
+
+    ## What this is
+    My personal knowledge base for notes, research, meetings, and projects.
+
+    ## Structure
+    - /meetings — meeting notes, one file per meeting
+    - /research — research notes by topic
+    - /projects — active project notes
+    - /journal — daily journal entries
+    - /inbox — unsorted notes, processed weekly
+
+    ## Conventions
+    - All dates in YYYY-MM-DD format
+    - Tags using #tag format
+    - Meeting notes named: YYYY-MM-DD-topic.md
+    ```
+
+    You'll expand this file over time. The [vault architecture guide](/getting-started/vault-architecture) covers what to include.
+  </Step>
+</Steps>
+
+## What your vault looks like now
+
+After completing these steps, your vault folder should look like this:
+
+```
+my-vault/
+├── CLAUDE.md
+├── meetings/
+├── research/
+├── projects/
+├── journal/
+└── inbox/
+```
+
+That's enough structure for Claude Code to start working. You don't need any Obsidian plugins installed yet — the core system relies on plain Markdown files, which Claude Code reads natively.
+
+<Note>
+  You don't need Obsidian Sync or any cloud subscription to use this system. Claude Code runs in your terminal and reads files from the local folder directly. Obsidian is just the editor you use to read and organize notes alongside Claude Code.
+</Note>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Connect Claude Code" icon="terminal" href="/getting-started/claude-code-setup">
+    Install Claude Code, open your vault in the terminal, and run your first AI command.
+  </Card>
+  <Card title="Design your vault architecture" icon="folder-tree" href="/getting-started/vault-architecture">
+    Learn how CLAUDE.md and index.md files let Claude Code navigate your entire vault efficiently.
+  </Card>
+</CardGroup>

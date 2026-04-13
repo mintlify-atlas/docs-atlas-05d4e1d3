@@ -1,0 +1,89 @@
+{
+  "projectType": "general",
+  "projectName": "Obsidian + Claude Code: AI Second Brain",
+  "projectDescription": "A free, open-source guide teaching readers how to build an AI-powered personal knowledge management system using Obsidian and Claude Code.",
+  "theme": "willow",
+  "primaryColor": "#7c7c7c",
+  "lightColor": "#0a0a0a",
+  "darkColor": "#c7c7c7",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "The Guide",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "preface"
+            ]
+          },
+          {
+            "group": "Foundation",
+            "pages": [
+              "foundation/information-graveyard",
+              "foundation/why-obsidian",
+              "foundation/why-markdown"
+            ]
+          },
+          {
+            "group": "Getting Started",
+            "pages": [
+              "getting-started/obsidian-setup",
+              "getting-started/claude-code-setup",
+              "getting-started/vault-architecture"
+            ]
+          },
+          {
+            "group": "Core Techniques",
+            "pages": [
+              "core/ai-knowledge-base",
+              "core/claude-md-index",
+              "core/karpathy-wiki-pattern"
+            ]
+          },
+          {
+            "group": "Workflows & Advanced",
+            "pages": [
+              "workflows/seven-real-workflows",
+              "workflows/plugin-ecosystem",
+              "advanced/git-version-control",
+              "advanced/custom-skills",
+              "advanced/local-ai-multi-vault"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Orange Book Series",
+        "groups": [
+          {
+            "group": "About the Series",
+            "pages": [
+              "series/overview",
+              "series/about-the-author"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Step-by-step guide to set up Obsidian and Claude Code in under 40 minutes",
+    "Vault architecture design principles for AI navigation",
+    "Karpathy's LLM Wiki pattern: let AI maintain your knowledge base instead of using RAG",
+    "CLAUDE.md + index.md system for efficient AI-driven knowledge management",
+    "7 copy-paste-ready real-world workflows with specific prompts",
+    "Plugin ecosystem guide: the 4 essential plugins out of 1000+",
+    "Advanced techniques: Git version control, custom Skills, local AI, multi-vault strategies",
+    "Bilingual content (Chinese and English)"
+  ],
+  "publicApiSurface": [
+    "CLAUDE.md — project context file for Claude Code",
+    "index.md — folder-level navigation index",
+    "Vault folder architecture pattern",
+    "7 workflow prompts (meeting notes, research capture, task management, etc.)",
+    "Plugin recommendations: Git, Dataview, Templater, and one more",
+    "PDF downloads: Chinese and English editions"
+  ]
+}

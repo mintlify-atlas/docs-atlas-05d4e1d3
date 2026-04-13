@@ -1,0 +1,142 @@
+---
+title: "CLAUDE.md and index.md: Your Vault Navigation System"
+description: "Two simple files give Claude Code everything it needs to navigate your vault. Learn how CLAUDE.md and per-folder index.md files work together."
+---
+
+The most common mistake people make when setting up an AI-powered vault is reaching for complex solutions — MCP servers, custom plugins, vector databases — before trying the simplest thing. The simplest thing works remarkably well: one `CLAUDE.md` at your vault root and one `index.md` in each folder. Together, they give Claude Code a complete map of your vault without requiring it to scan every file on every session. This system does 80% of the work.
+
+## CLAUDE.md: the session context file
+
+`CLAUDE.md` sits at the root of your Obsidian vault. Claude Code reads it automatically at the start of every session, before you give it any instructions. This makes it the right place to put everything Claude Code needs to know to work correctly in your vault.
+
+### What to put in CLAUDE.md
+
+A good `CLAUDE.md` answers four questions:
+
+1. **What is this vault for?** A one-paragraph description of your purpose and the kinds of things you track.
+2. **What's in each folder?** A brief description of every top-level folder and what belongs there.
+3. **How should files be named?** Your naming convention, so every file Claude Code creates is consistent.
+4. **Are there any special rules?** Anything unusual: whether you use tags, how you handle dates, whether certain folders should never be modified, etc.
+
+### Complete CLAUDE.md example
+
+```markdown
+# Vault: Personal Knowledge Base
+
+This is my personal knowledge management vault. I use it to track meetings,
+research, projects, and ideas. Claude Code has permission to create, edit, and
+reorganize files in this vault, except for the Archive folder.
+
+## Folder structure
+
+- meetings/ — Notes from calls and meetings, one file per meeting
+- research/ — Notes on topics I'm studying, organized by subject
+- projects/ — Active project files, one subfolder per project
+- ideas/ — Quick capture for ideas and half-formed thoughts
+- people/ — Notes on people I work with or have met
+- archive/ — Old notes that are no longer active. Do not modify.
+
+## Naming conventions
+
+- Meetings: YYYY-MM-DD-short-description.md (e.g., 2026-04-13-sarah-q3-roadmap.md)
+- Research: topic-subtopic.md (e.g., rag-vs-wiki-pattern.md)
+- Projects: descriptive-name.md (e.g., api-redesign-timeline.md)
+- Ideas: anything-goes.md, but keep names short
+
+## Frontmatter format
+
+Every file should include:
+---
+date: YYYY-MM-DD
+tags: [tag1, tag2]
+type: meeting | research | project | idea | person
+---
+
+## Special rules
+
+- Always update index.md in the relevant folder when creating or renaming a file
+- Use [[wiki-links]] to link between related notes
+- Keep the root-level index.md current with any structural changes
+```
+
+## index.md: the folder table of contents
+
+Each folder in your vault should have an `index.md` file. This file is a simple table of contents for everything in that folder. Claude Code updates it whenever it adds or removes a note.
+
+### Why index.md matters
+
+Without an index, Claude Code has to scan every file in a folder to understand what's there. With an index, it can read one file and get an accurate summary. This is especially important in large vaults where folders contain dozens or hundreds of notes.
+
+An index also makes folders "self-describing." If you open a folder in Obsidian and click `index.md`, you get an overview of everything inside — which is useful for you too, not just for Claude Code.
+
+### Example index.md for a meetings folder
+
+```markdown
+# Meetings
+
+Notes from calls and meetings, one file per meeting.
+
+## 2026
+
+### April
+
+- [[2026-04-13-sarah-q3-roadmap]] — Q3 product roadmap sync with Sarah
+- [[2026-04-10-design-system-kickoff]] — Design system kickoff with Marco and team
+- [[2026-04-07-api-auth-review]] — API authentication technical review
+
+### March
+
+- [[2026-03-28-board-update]] — Quarterly board update prep
+- [[2026-03-15-customer-interview-acme]] — Customer interview: Acme Corp
+- [[2026-03-03-q2-planning]] — Q2 planning session
+
+## Recurring meetings
+
+- [[weekly-team-sync]] — Running notes for weekly team sync
+```
+
+Claude Code maintains this file automatically. You never need to update it manually.
+
+## What goes in CLAUDE.md vs. index.md
+
+| Question | CLAUDE.md | index.md |
+|---|---|---|
+| What is this vault for? | Yes | No |
+| What folder is this? | No | Yes |
+| What files are in this folder? | No | Yes |
+| What naming convention to use? | Yes | No |
+| What frontmatter format to use? | Yes | No |
+| What rules apply to the whole vault? | Yes | No |
+
+Think of `CLAUDE.md` as vault-wide configuration and `index.md` as per-folder navigation. They serve different purposes and should not duplicate each other.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does CLAUDE.md slow down Claude Code?">
+    No. CLAUDE.md is a small Markdown file — typically a few hundred words. Reading it adds negligible overhead to a session. The benefit of having Claude Code understand your vault structure far outweighs the cost of reading a short context file.
+  </Accordion>
+  <Accordion title="How often should I update CLAUDE.md?">
+    Update it when your vault structure changes — when you add a new top-level folder, change a naming convention, or add a new rule. You don't need to update it frequently. A well-written initial CLAUDE.md may not need changes for months.
+  </Accordion>
+  <Accordion title="What if my vault has hundreds of folders?">
+    You don't need to list every folder in CLAUDE.md — only your top-level folders and any important subfolders. Each subfolder's index.md handles the details within it. Claude Code navigates hierarchically: it reads CLAUDE.md to understand the top level, then reads the relevant index.md when it needs to work in a specific folder.
+  </Accordion>
+</AccordionGroup>
+
+## Setting this up for the first time
+
+<Steps>
+  <Step title="Create CLAUDE.md at your vault root">
+    Use the example above as a starting point. Fill in your folder structure, naming conventions, and any special rules. Be specific — Claude Code follows what you write precisely.
+  </Step>
+  <Step title="Create index.md in each folder">
+    For each top-level folder, create an `index.md` that lists its current contents. If a folder has many files, ask Claude Code to generate the index for you: "Read the files in my meetings folder and create an index.md table of contents."
+  </Step>
+  <Step title="Ask Claude Code to review your setup">
+    After creating both files, ask: "Read my CLAUDE.md and check whether the folder structure I described matches what actually exists in the vault. Tell me what's missing or inconsistent." This catches errors before they cause confusion.
+  </Step>
+  <Step title="Let Claude Code maintain it from here">
+    From this point, Claude Code keeps index.md files current as it adds and removes notes. You only need to update CLAUDE.md when your vault structure changes.
+  </Step>
+</Steps>

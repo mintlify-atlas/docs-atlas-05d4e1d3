@@ -1,0 +1,95 @@
+---
+title: "Let Claude Code Maintain Your Obsidian Knowledge Base"
+description: "Stop maintaining your own notes. Learn how to hand that responsibility to Claude Code — so your vault stays organized, linked, and findable."
+---
+
+The hardest part of any knowledge management system is not capturing information — it's maintaining it. Notes pile up, folders drift out of structure, links go stale, and the index you wrote six months ago no longer reflects what's actually there. Most people eventually abandon their system not because they stopped caring, but because keeping it organized became a second job. The insight at the center of this guide is simple: let Claude Code do that job instead.
+
+## The traditional approach vs. the AI-maintained vault
+
+In the traditional approach, you capture a note, file it somewhere reasonable, and move on. Over time, notes accumulate without cross-references, indexes become outdated, and finding something requires remembering exactly where you put it. The system works for the first 50 notes. By note 500, it's an information graveyard.
+
+The AI-maintained approach flips this. You capture raw input — rough meeting notes, a pasted article, a voice memo transcript — and hand it to Claude Code with a simple prompt. Claude Code does the rest: it creates the file, names it consistently, adds frontmatter, updates the folder index, and creates wiki-links to related notes it already knows about.
+
+<Note>
+  This approach has been validated at 400,000+ character scale. At that size, manual maintenance becomes genuinely impossible. AI maintenance becomes genuinely effortless.
+</Note>
+
+## What Claude Code does automatically
+
+When you give Claude Code a piece of raw content and ask it to add it to your vault, it performs several tasks in a single pass:
+
+- **Creates the file** with a consistent, descriptive filename following your naming convention
+- **Adds frontmatter** including date, tags, and any other fields defined in your CLAUDE.md
+- **Writes or cleans up the content** — turning rough notes into structured Markdown
+- **Updates the folder's `index.md`** to include the new note in the table of contents
+- **Creates `[[wiki-links]]`** to related notes it has already written or indexed
+
+None of this requires you to think about where the note goes or how it connects to everything else. You provide the raw material; Claude Code provides the structure.
+
+## A concrete example
+
+After a meeting, you have rough notes in your head or on paper. Instead of spending 20 minutes cleaning them up and filing them correctly, you paste them into Claude Code with a prompt like this:
+
+```text
+Add this to my meetings folder. Update the index, and link to any related notes
+you know about.
+
+---
+Sync with Sarah re: Q3 product roadmap
+- She wants to push the API redesign to Q4
+- Authentication work needs to ship before we can start
+- Action item: I draft the revised timeline by Friday
+- She mentioned the design system work overlaps with what we discussed with Marco
+```
+
+Claude Code will create `meetings/2026-04-13-sarah-q3-roadmap.md`, populate it with clean frontmatter and formatted content, add it to `meetings/index.md`, and create links to any existing notes about the API redesign, authentication, or Marco — because it knows what's already in your vault.
+
+## Sample prompt for knowledge base maintenance
+
+This prompt works for any type of raw input — meeting notes, research snippets, article summaries, or ideas:
+
+```text
+I'm adding new content to my Obsidian vault. Please:
+1. Create the appropriate file in the right folder
+2. Use the naming convention from CLAUDE.md
+3. Add correct frontmatter (date, tags, type)
+4. Format the content cleanly in Markdown
+5. Update the folder's index.md to include the new note
+6. Add [[wiki-links]] to any related notes you know about
+
+Here's the content:
+[paste your raw content here]
+```
+
+You can customize this prompt to your specific vault structure, but this baseline works well from the start.
+
+## How this changes your workflow
+
+<Steps>
+  <Step title="Capture, don't organize">
+    Your only job is capturing raw input. Don't worry about where it goes, what it's called, or how it connects to other notes.
+  </Step>
+  <Step title="Hand it to Claude Code">
+    Paste the raw content with a brief instruction. Claude Code handles naming, filing, formatting, and linking.
+  </Step>
+  <Step title="Review the result">
+    Glance at what Claude Code created. In most cases, it requires no changes. If it links to something unexpected, that's often a useful connection you hadn't made yourself.
+  </Step>
+  <Step title="Run periodic consolidation sessions">
+    Once a week or once a month, ask Claude Code to review a folder and clean it up — merging stubs, refreshing the index, and filling in missing links.
+  </Step>
+</Steps>
+
+<Tip>
+  Run a consolidation session by asking: "Review my research folder. Merge any notes that cover the same topic, update the index.md, and flag anything that seems outdated or incomplete." These sessions take seconds for Claude Code and would take hours manually.
+</Tip>
+
+## What this requires from you
+
+The AI-maintained vault works well when two things are in place:
+
+1. **A well-written `CLAUDE.md`** at your vault root that tells Claude Code your folder structure, naming conventions, and any special rules. Claude Code reads this at the start of every session.
+2. **An `index.md` in each folder** that Claude Code can update as notes are added. Without this, Claude Code has no efficient way to know what's already in a folder.
+
+Both of these are covered in detail in [CLAUDE.md and index.md: The Navigation System](/core/claude-md-index).
